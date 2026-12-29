@@ -244,7 +244,7 @@ const FormulaSheetViewInner: React.FC<FormulaSheetViewProps> = ({
       </div>
 
       {/* 画面用イントロバナー（印刷非表示） */}
-      <section className="print:hidden rounded-2xl bg-gradient-to-br from-navy-900 via-slate-900 to-teal-950 text-white p-5 sm:p-8 shadow-md space-y-4">
+      <section className="print:hidden rounded-2xl bg-gradient-to-br from-navy-900 via-sky-950 to-teal-950 text-white p-5 sm:p-8 shadow-md space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div className="space-y-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-teal-400/20 border border-teal-200/35 text-teal-100">
@@ -255,7 +255,7 @@ const FormulaSheetViewInner: React.FC<FormulaSheetViewProps> = ({
               全章横断 主要公式・基準値シート
             </h2>
             <p className="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-2xl">
-              そのままA4で印刷／PDF保存すると、章ごとにページが分かれて見やすく出力できます。実科目の公式カードをここに差し込んでください。
+              そのままA4で印刷／PDF保存すると、章ごとにページが分かれて見やすく出力できます。現在は準備中のため、講義資料（_materials/）の投入後に教授指定の記号・添字・単位系に準拠した公式を収録予定です。
             </p>
           </div>
 
@@ -371,74 +371,73 @@ const FormulaSheetViewInner: React.FC<FormulaSheetViewProps> = ({
         )}
       </section>
 
-      {/* 第1章サンプル公式 */}
+      {/* 第1章 公式シート（準備中） */}
       <section
         id="formulas-ch1"
         className="formula-chapter-section bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 print:p-3 print:rounded-lg space-y-3"
       >
-        <div className="formula-section-heading flex flex-wrap items-center justify-between gap-2 border-b-2 border-navy-800 pb-2">
+        <div className="formula-section-heading flex flex-wrap items-center justify-between gap-2 border-b-2 border-sky-700 pb-2">
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded bg-navy-800 text-white text-xs font-bold">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded bg-sky-700 text-white text-xs font-bold">
               第1章
             </span>
             <h3 className="font-extrabold text-navy-900 text-base sm:text-lg print:text-sm">
-              計算・設計問題（サンプル公式）
+              計算・演習問題（公式シート準備中）
             </h3>
           </div>
           <button
             type="button"
             onClick={() => onSelectChapter('ch1')}
-            className="print:hidden inline-flex items-center gap-1 text-xs font-bold text-blue-700 hover:underline cursor-pointer"
+            className="print:hidden inline-flex items-center gap-1 text-xs font-bold text-sky-700 hover:underline cursor-pointer"
           >
             第1章を開く
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
 
-        <div className="formula-print-grid grid grid-cols-1 md:grid-cols-2 gap-3.5">
-          <div className="formula-card rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
-            <div className="font-bold text-navy-900 text-sm">1. 垂直応力</div>
-            <MathTex tex="\sigma = \frac{F}{A}\,\text{[MPa]}" display />
-            <p className="text-xs text-slate-600">
-              単位例：<MathTex tex="F\,\text{[N]},\; A\,\text{[mm}^2\text{]}" />
-            </p>
-          </div>
-          <div className="formula-card rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
-            <div className="font-bold text-navy-900 text-sm">2. 安全率を掛けた設計応力</div>
-            <MathTex tex="\sigma_d = S \times \sigma" display />
-            <p className="text-xs text-slate-600">
-              講義指定の安全率 <MathTex tex="S" /> を優先して代入。
-            </p>
-          </div>
+        <div className="formula-card rounded-xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm text-slate-600 leading-relaxed space-y-1.5">
+          <div className="font-bold text-navy-900">現在準備中です</div>
+          <p>
+            講義資料・過去問（<code className="font-mono">_materials/</code>
+            ）を追加後、教授指定の記号・添字・近似条件・単位系に準拠した公式カードをここに収録します。
+          </p>
         </div>
       </section>
 
-      {/* 第2章サンプル公式 */}
+      {/* 第2章 公式シート（準備中） */}
       <section
         id="formulas-ch2"
         className="formula-chapter-section bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 print:p-3 print:rounded-lg space-y-3"
       >
-        <div className="formula-section-heading flex flex-wrap items-center justify-between gap-2 border-b-2 border-purple-700 pb-2">
+        <div className="formula-section-heading flex flex-wrap items-center justify-between gap-2 border-b-2 border-teal-700 pb-2">
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded bg-purple-700 text-white text-xs font-bold">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded bg-teal-700 text-white text-xs font-bold">
               第2章
             </span>
             <h3 className="font-extrabold text-navy-900 text-base sm:text-lg print:text-sm">
-              単位換算・基準値（サンプル）
+              単位換算・基準値（準備中）
             </h3>
           </div>
           <button
             type="button"
             onClick={() => onSelectChapter('ch2')}
-            className="print:hidden inline-flex items-center gap-1 text-xs font-bold text-purple-700 hover:underline cursor-pointer"
+            className="print:hidden inline-flex items-center gap-1 text-xs font-bold text-teal-700 hover:underline cursor-pointer"
           >
             第2章を開く
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
 
-        <div className="formula-card rounded-xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm text-slate-700">
-          <MathTex tex="1\,\text{MPa} = 10^6\,\text{Pa} = 1\,\text{N/mm}^2,\qquad 1\,\text{kN} = 10^3\,\text{N}" display />
+        <div className="formula-card rounded-xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm text-slate-600 leading-relaxed space-y-1.5">
+          <div className="font-bold text-navy-900">現在準備中です</div>
+          <p>
+            講義資料の投入後、頻出する単位換算（SI接頭辞・圧力・流量・粘度など）および基準値をまとめて収録します。
+          </p>
+          <p className="text-xs text-slate-500">
+            参考：国際単位系における SI 接頭辞の確認は「頻出表」タブから閲覧できます（例：
+            <MathTex tex="1\,\text{k} = 10^3,\; 1\,\text{M} = 10^6" />
+            ）。
+          </p>
         </div>
       </section>
     </div>

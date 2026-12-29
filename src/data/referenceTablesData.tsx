@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { MathTex } from '../components/common/MathTex';
 
-export type ReferenceTableCategoryId = 'basics' | 'materials';
+export type ReferenceTableCategoryId = 'basics' | 'properties';
 
 export interface ReferenceTableCategoryMeta {
   id: ReferenceTableCategoryId;
@@ -14,17 +14,17 @@ export interface ReferenceTableCategoryMeta {
 export const REFERENCE_TABLE_CATEGORIES: ReferenceTableCategoryMeta[] = [
   {
     id: 'basics',
-    label: '基礎・単位換算（サンプル）',
-    badgeBgClass: 'bg-navy-800',
-    borderClass: 'border-navy-800',
-    accentTextClass: 'text-navy-900',
+    label: '収録予定・案内（準備中）',
+    badgeBgClass: 'bg-sky-800',
+    borderClass: 'border-sky-800',
+    accentTextClass: 'text-sky-950',
   },
   {
-    id: 'materials',
-    label: '係数・材料表（サンプル）',
-    badgeBgClass: 'bg-emerald-700',
-    borderClass: 'border-emerald-700',
-    accentTextClass: 'text-emerald-950',
+    id: 'properties',
+    label: '共通SI接頭辞（参考）',
+    badgeBgClass: 'bg-teal-700',
+    borderClass: 'border-teal-700',
+    accentTextClass: 'text-teal-950',
   },
 ];
 
@@ -113,76 +113,73 @@ export function filterReferenceTable(
 }
 
 /**
- * 頻出数表データ（サンプル3表）
- * クイック検索用のチップ文字列（ReferenceTablesPage.tsx の QUICK_SEARCH_CHIPS）と合わせて置き換えてください。
+ * 流体力学 頻出数表データ
+ * _materials/ 未投入のため、講義資料固有の物性値・係数表は「準備中（原本参照）」としています。
  */
 export const REFERENCE_TABLES: ReferenceTableDef[] = [
   {
-    id: 'ref-sample-1',
+    id: 'ref-prep-status',
     numberCircle: '①',
     category: 'basics',
-    title: '【サンプル】設計係数・安全率表',
-    sourceBadge: 'テンプレート例',
-    keywords: ['係数', '安全率', '条件A', '条件B'],
+    title: '流体力学 頻出数表・係数一覧【準備中】',
+    sourceBadge: '準備中（原本参照）',
+    keywords: ['準備中', '物性値', '密度', '粘性係数', '損失係数', '管摩擦係数', '無次元数'],
+    leadNotes: (
+      <p className="text-xs print:text-[7.2pt] text-slate-600">
+        ※現在 <code className="font-mono">_materials/</code>{' '}
+        に講義配布資料が未投入のため、具体的な数値・近似条件は記載していません。資料追加後に教科書・講義資料準拠の数表へ更新します。
+      </p>
+    ),
     headers: [
-      { label: '条件区分', align: 'left' },
-      { label: <>係数 <MathTex tex="K" /></>, align: 'center' },
-      { label: '備考', align: 'left' },
+      { label: '収録予定カテゴリ', align: 'left' },
+      { label: '主な項目（予定）', align: 'left' },
+      { label: '状態', align: 'center' },
     ],
     rows: [
       {
-        cells: ['条件A（標準）', '1.25', '通常環境での設計値'],
-        searchText: '条件A 標準 1.25',
+        cells: ['流体物性値', '密度・粘性係数・動粘性係数ほか', '準備中（原本参照）'],
+        searchText: '流体物性値 物性値 密度 粘性係数 動粘性係数 準備中',
+        highlightImportant: true,
       },
       {
-        cells: ['条件B（厳しい環境）', '1.80', '衝撃・変動あり'],
-        searchText: '条件B 厳しい 1.80 衝撃',
-        highlightImportant: true,
+        cells: ['管路損失係数・管摩擦係数', '摩擦損失係数・局所損失係数ほか', '準備中（原本参照）'],
+        searchText: '管路損失係数 損失係数 管摩擦係数 摩擦 準備中',
+      },
+      {
+        cells: ['無次元数・判定基準', '流れの判定基準・代表長さの定義ほか', '準備中（原本参照）'],
+        searchText: '無次元数 層流 乱流 判定基準 代表長さ 準備中',
       },
     ],
   },
   {
-    id: 'ref-sample-2',
+    id: 'ref-si-prefix',
     numberCircle: '②',
-    category: 'basics',
-    title: '【サンプル】SI 接頭辞・単位換算表',
-    sourceBadge: '共通基礎',
-    keywords: ['SI', '換算', 'MPa', 'kN', 'mm'],
+    category: 'properties',
+    title: '共通 SI 接頭辞（国際単位系・参考）',
+    sourceBadge: '国際標準（参考）',
+    keywords: ['SI', '接頭辞', '換算', 'MPa', 'Pa', 'kPa', 'mm'],
     headers: [
       { label: '接頭辞', align: 'left' },
       { label: '記号', align: 'center' },
       { label: '倍率', align: 'center' },
     ],
     rows: [
-      { cells: ['メガ', 'M', <MathTex tex="10^6" />], searchText: 'メガ M 10^6 MPa' },
-      { cells: ['キロ', 'k', <MathTex tex="10^3" />], searchText: 'キロ k 10^3 kN' },
-      { cells: ['ミリ', 'm', <MathTex tex="10^{-3}" />], searchText: 'ミリ m 10^-3 mm' },
-      { cells: ['マイクロ', 'μ', <MathTex tex="10^{-6}" />], searchText: 'マイクロ μ 10^-6 μm' },
-    ],
-  },
-  {
-    id: 'ref-sample-3',
-    numberCircle: '③',
-    category: 'materials',
-    title: '【サンプル】材料特性一覧（大規模表レイアウト例）',
-    sourceBadge: 'テンプレート例',
-    isLargeTable: true,
-    keywords: ['材料', 'S45C', 'SS400', 'SUS304', 'ヤング率'],
-    leadNotes: (
-      <p className="text-xs print:text-[7.2pt] text-slate-600">
-        ※<code>isLargeTable: true</code> を設定した表は、A4複数ページにまたがると見出し行が自動繰り返しされます。
-      </p>
-    ),
-    headers: [
-      { label: '材料記号', align: 'left' },
-      { label: '種類', align: 'left' },
-      { label: <>ヤング率 <MathTex tex="E" /> [GPa]</>, align: 'center' },
-      { label: '備考', align: 'left' },
-    ],
-    rows: [
-      { cells: ['SS400', '一般構造用圧延鋼材', '206', 'サンプル値'], searchText: 'SS400 鋼 206' },
-      { cells: ['S45C', '機械構造用炭素鋼', '205', 'サンプル値'], searchText: 'S45C 炭素鋼 205' },
-      { cells: ['SUS304', 'ステンレス鋼', '193', 'サンプル値'], searchText: 'SUS304 ステンレス 193' },
+      {
+        cells: ['メガ', 'M', <MathTex tex="10^6" />],
+        searchText: 'メガ M 10^6 MPa',
+      },
+      {
+        cells: ['キロ', 'k', <MathTex tex="10^3" />],
+        searchText: 'キロ k 10^3 kPa',
+      },
+      {
+        cells: ['ミリ', 'm', <MathTex tex="10^{-3}" />],
+        searchText: 'ミリ m 10^-3 mm',
+      },
+      {
+        cells: ['マイクロ', 'μ', <MathTex tex="10^{-6}" />],
+        searchText: 'マイクロ μ 10^-6 μm',
+      },
     ],
   },
 ];

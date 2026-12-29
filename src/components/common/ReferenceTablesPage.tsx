@@ -34,7 +34,7 @@ export interface ReferenceTablesPageProps {
   onBackToStudy: () => void;
 }
 
-const QUICK_SEARCH_CHIPS = ['条件A', '条件B', 'MPa', 'S45C', 'SUS304'];
+const QUICK_SEARCH_CHIPS = ['準備中', '物性値', '損失係数', 'SI', 'MPa'];
 
 function escapeRegExp(str: string): string {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -61,7 +61,7 @@ function renderHighlightedText(text: string, query: string): React.ReactNode {
 }
 
 /**
- * 頻出表タブ（教科書第2版 第5・6章 ＆ 講義資料 全主要数表・検索・A4印刷対応）
+ * 頻出表タブ（流体力学 講義資料・教科書 主要数表・検索・A4印刷対応）
  */
 const ReferenceTablesPageInner: React.FC<ReferenceTablesPageProps> = ({
   onBackToStudy,
@@ -343,7 +343,7 @@ const ReferenceTablesPageInner: React.FC<ReferenceTablesPageProps> = ({
           <span>問題集に戻る</span>
         </button>
         <span className="text-xs font-semibold text-slate-500">
-          教科書・講義資料 主要数表テンプレート
+          流体力学 頻出数表（資料追加後に順次収録）
         </span>
       </div>
 
@@ -537,7 +537,7 @@ const ReferenceTablesPageInner: React.FC<ReferenceTablesPageProps> = ({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="キーワード・条件・型番を検索（例：条件A, MPa, S45C）"
+              placeholder="キーワード・項目名を検索（例：準備中, 物性値, SI）"
               aria-label="頻出表クイック検索"
               className="w-full pl-9 pr-9 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none text-xs sm:text-sm text-slate-800 transition-all"
             />

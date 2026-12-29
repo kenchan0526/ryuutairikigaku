@@ -233,7 +233,7 @@ svg .math-var {
     filter: none !important;
   }
 
-  /* 再現性ステップ解法まとめ（全8分野・A4縦高密度レイアウト） */
+  /* 再現性ステップ解法まとめ（A4縦高密度レイアウト） */
   .step-guide-root {
     display: block !important;
     overflow: visible !important;
@@ -284,7 +284,7 @@ svg .math-var {
     padding: 3px 5px !important;
   }
 
-  /* 頻出表（全16数表・A4縦印刷＆複数ページ見出し繰り返し） */
+  /* 頻出表（A4縦印刷＆複数ページ見出し繰り返し） */
   .ref-tables-root {
     display: block !important;
     overflow: visible !important;

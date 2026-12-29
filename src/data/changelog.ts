@@ -19,6 +19,25 @@ export interface ChangelogEntry {
  */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.1.0',
+    date: '2026-12-29',
+    title: '流体力学バージョンの初期構築（準備中構成・アプリアイコン刷新）',
+    changes: [
+      {
+        category: 'feature',
+        text: 'サイト設定・PWA マニフェスト・メタデータ・アプリアイコン（SVG / PNG 3サイズ）を流体力学バージョンへ刷新',
+      },
+      {
+        category: 'feature',
+        text: '全章（第1章・第2章）・公式シート・ステップ解法・頻出表を「準備中」構成へ差し替え（_materials/ 資料投入後に順次公開予定）',
+      },
+      {
+        category: 'improve',
+        text: '検索カタログ・クイック検索ヒント・README・自動テストを流体力学構成へ同期更新',
+      },
+    ],
+  },
+  {
     version: '1.0.2',
     date: '2026-12-29',
     title: 'GitHubテンプレート運用マニュアルPDFを追加',

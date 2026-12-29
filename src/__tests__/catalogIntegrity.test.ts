@@ -16,7 +16,9 @@ describe('目次・検索カタログ整合性', () => {
   });
 
   it('searchCatalog がキーワードで該当項目を返す', () => {
-    expect(searchCatalog('応力').some((e) => e.id === 'q1-1')).toBe(true);
-    expect(searchCatalog('SI単位').some((e) => e.id === 'g2-2')).toBe(true);
+    const hits = searchCatalog('準備中');
+    expect(hits.some((e) => e.id === 'q1-prep')).toBe(true);
+    expect(hits.some((e) => e.id === 'g2-prep')).toBe(true);
+    expect(searchCatalog('語句').some((e) => e.id === 'g2-prep')).toBe(true);
   });
 });
