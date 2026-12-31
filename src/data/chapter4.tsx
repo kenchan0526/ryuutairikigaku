@@ -59,10 +59,10 @@ export const CH4_FLOWCHART_STEPS: FlowchartStep[] = [
 ];
 
 const PumpPipeSvg = () => (
-  <ScrollableSvgBox minWidthClass="min-w-[420px]">
+  <ScrollableSvgBox minWidthClass="min-w-[430px]">
     <svg
-      viewBox="0 0 440 215"
-      className="w-full max-w-[440px] h-auto select-none mx-auto"
+      viewBox="0 0 465 215"
+      className="w-full max-w-[465px] h-auto select-none mx-auto"
       role="img"
       aria-label="ポンプ揚水配管系（管摩擦・弁・エルボ・急拡大損失）の模式図"
     >
@@ -99,7 +99,7 @@ const PumpPipeSvg = () => (
 export const CH4_PROBLEMS: ProblemItem[] = [
   {
     id: 'q4-1',
-    numberBadge: '問 4-1',
+    numberBadge: '問4-1',
     title: 'レイノルズの相似則（2022年 定期試験 [1]）',
     typeTags: ['相似則', '定期試験 問1 毎回出題'],
     sourceNote: '2022年1月19日 定期試験 [1]（H18〜H27 定期試験問1 と同型・講義ノート p.29 準拠）',
@@ -157,7 +157,7 @@ export const CH4_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q4-2',
-    numberBadge: '問 4-2',
+    numberBadge: '問4-2',
     title: 'バッキンガムの π 定理と円管内ポアズイユ流れの導出',
     typeTags: ['次元解析', 'ポアズイユ流れ', '講義 第8〜9回'],
     sourceNote: '講義ノート p.28, p.31〜34 準拠',
@@ -243,7 +243,7 @@ export const CH4_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q4-3',
-    numberBadge: '問 4-3',
+    numberBadge: '問4-3',
     title: '入口損失と管摩擦損失を含む斜め円管の流出速度（講義ノート p.41 例題）',
     typeTags: ['管路損失', '講義ノート例題'],
     sourceNote: '講義ノート 第11回 p.41 例題',
@@ -303,7 +303,7 @@ export const CH4_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q4-4',
-    numberBadge: '問 4-4',
+    numberBadge: '問4-4',
     title: 'ポンプ揚水配管系の吐出圧力とポンプ動力（管路損失総まとめ）',
     typeTags: ['ポンプ配管', '2022定期試験[3]・演習頻出'],
     sourceNote: '2023年度演習第5回問5（2022年定期試験[3]・2020/2021/2022第6回と同型）',
@@ -324,7 +324,7 @@ export const CH4_PROBLEMS: ProblemItem[] = [
       </p>
     ),
     diagram: <PumpPipeSvg />,
-    diagramCaption: '図4-1：ポンプ出口①から大気開放タンク水面②までの揚水配管系',
+    diagramCaption: '図4-4：ポンプ出口①から大気開放タンク水面②までの揚水配管系',
     steps: [
       {
         stepLabel: 'STEP 1',

@@ -3,14 +3,14 @@ import { STEP_GUIDE_FIELDS } from '../data/stepGuideData';
 import stepGuideRaw from '../data/stepGuideData.tsx?raw';
 
 describe('再現性ステップ解法まとめデータ', () => {
-  it('ID重複がなく、各分野に参照資料とステップが存在する', () => {
-    expect(STEP_GUIDE_FIELDS.length).toBeGreaterThan(0);
+  it('ID重複がなく、全8分野に参照資料と2ステップ以上が存在する', () => {
+    expect(STEP_GUIDE_FIELDS.length).toBe(8);
     const ids = new Set<string>();
     for (const field of STEP_GUIDE_FIELDS) {
       expect(ids.has(field.id)).toBe(false);
       ids.add(field.id);
       expect(field.references.length).toBeGreaterThan(0);
-      expect(field.steps.length).toBeGreaterThan(0);
+      expect(field.steps.length).toBeGreaterThanOrEqual(2);
     }
   });
 

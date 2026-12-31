@@ -118,7 +118,7 @@ const CylinderStagnationSvg = () => (
 export const CH5_PROBLEMS: ProblemItem[] = [
   {
     id: 'q5-1',
-    numberBadge: '問 5-1',
+    numberBadge: '問5-1',
     title: '2次元流れの連続式・渦なし判定と速度ポテンシャル φ の導出（定期試験 問5）',
     typeTags: ['渦なし判定', '速度ポテンシャル', '定期試験 問5 超頻出'],
     sourceNote: '講義ノート p.51 例題 ／ 定期試験 H18〜H26 問5（頻出パターン）',
@@ -203,7 +203,7 @@ export const CH5_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q5-2',
-    numberBadge: '問 5-2',
+    numberBadge: '問5-2',
     title: '流れ関数 ψ からの流速・流量・渦度・静圧の算出',
     typeTags: ['流れ関数', '演習第6回'],
     sourceNote: '2023年度 流体力学演習 第6回 問2（講義ノート p.43〜44 準拠）',
@@ -272,7 +272,7 @@ export const CH5_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q5-3',
-    numberBadge: '問 5-3',
+    numberBadge: '問5-3',
     title: '複素速度ポテンシャル（一様流＋わき出し・よどみ点）',
     typeTags: ['複素ポテンシャル', 'ランキン半体', '講義 第13回'],
     sourceNote: '講義ノート p.53〜54 ／ 2023年度 演習第6回 問3',
@@ -282,7 +282,7 @@ export const CH5_PROBLEMS: ProblemItem[] = [
         一様流（速度 <MathTex tex="U > 0" />）と原点にある強さ <MathTex tex="m > 0" /> のわき出しを重ね合わせた
         複素速度ポテンシャル <MathTex tex="W(z) = Uz + \dfrac{m}{2\pi}\ln z" /> について、
         (1) 速度ポテンシャル <MathTex tex="\phi" /> と流れ関数 <MathTex tex="\psi" />、
-        (2) 速度成分 <MathTex tex="(u, v)" />、(3) 淀み点（Stagnation point）の座標を求めよ。
+        (2) 速度成分 <MathTex tex="(u, v)" />、(3) よどみ点（Stagnation point）の座標を求めよ。
       </p>
     ),
     steps: [
@@ -305,7 +305,7 @@ export const CH5_PROBLEMS: ProblemItem[] = [
       },
       {
         stepLabel: 'STEP 2',
-        title: '複素速度 dW/dz = u − iv から速度成分と淀み点を求める',
+        title: '複素速度 dW/dz = u − iv から速度成分とよどみ点を求める',
         color: 'blue',
         content: (
           <div className="space-y-1.5">
@@ -318,7 +318,7 @@ export const CH5_PROBLEMS: ProblemItem[] = [
               display
             />
             <p>
-              淀み点（<MathTex tex="u = 0,\; v = 0" />）は <MathTex tex="y = 0" /> より：
+              よどみ点（<MathTex tex="u = 0,\; v = 0" />）は <MathTex tex="y = 0" /> より：
             </p>
             <MathTex
               tex="U + \frac{m}{2\pi x} = 0 \;\Rightarrow\; x = -\frac{m}{2\pi U},\quad y = 0"
@@ -330,13 +330,13 @@ export const CH5_PROBLEMS: ProblemItem[] = [
     ],
     answerContent: (
       <span>
-        淀み点：<MathTex tex="(x, y) = \left(-\dfrac{m}{2\pi U},\, 0\right)" />
+        よどみ点：<MathTex tex="(x, y) = \left(-\dfrac{m}{2\pi U},\, 0\right)" />
       </span>
     ),
   },
   {
     id: 'q5-4',
-    numberBadge: '問 5-4',
+    numberBadge: '問5-4',
     title: '円柱まわりのポテンシャル流れと循環による揚力・よどみ点分類',
     typeTags: ['円柱まわり流れ', 'クッタ・ジューコフスキー', '講義 第13〜14回'],
     sourceNote: '講義ノート p.56〜無番号（第13〜14回）／ 2021・2022年度 演習第6回',
@@ -352,7 +352,7 @@ export const CH5_PROBLEMS: ProblemItem[] = [
       </p>
     ),
     diagram: <CylinderStagnationSvg />,
-    diagramCaption: '図5-1：循環 Γ の大きさによる円柱まわりのよどみ点位置3パターン（講義ノート第14回）',
+    diagramCaption: '図5-4：循環 Γ の大きさによる円柱まわりのよどみ点位置3パターン（講義ノート第14回）',
     steps: [
       {
         stepLabel: 'STEP 1',

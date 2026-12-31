@@ -295,7 +295,7 @@ export const REFERENCE_TABLES: ReferenceTableDef[] = [
       },
       {
         cells: ['一様流＋わき出し（ランキン半体）', <MathTex tex="Uz + \dfrac{m}{2\pi}\ln z" />, <MathTex tex="Ur\cos\theta + \dfrac{m}{2\pi}\ln r" />, <MathTex tex="Ur\sin\theta + \dfrac{m}{2\pi}\theta" />],
-        searchText: '一様流 わき出し ランキン半体 淀み点 -m/2πU',
+        searchText: '一様流 わき出し ランキン半体 よどみ点 -m/2πU',
       },
       {
         cells: ['渦（循環 Γ = 2πk, 反時計回り正）', <MathTex tex="-ik\ln z = -i\dfrac{\Gamma}{2\pi}\ln z" />, <MathTex tex="\dfrac{\Gamma}{2\pi}\theta" />, <MathTex tex="-\dfrac{\Gamma}{2\pi}\ln r" />],

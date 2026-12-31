@@ -15,6 +15,7 @@ import type {
   SearchCatalogEntry,
 } from '../../types/content';
 import { SITE_CONFIG } from '../../config/siteConfig';
+import { CHANGELOG } from '../../data/changelog';
 import { CHAPTERS_META } from '../../data/chaptersMeta';
 import { usePracticeMode } from '../../context/PracticeModeContext';
 import { useReviewMark } from '../../context/ReviewMarkContext';
@@ -97,31 +98,32 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm pt-[env(safe-area-inset-top)] print:hidden">
       {/* 上段バー */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-3">
         {/* 左側：ハンバーガーボタン（全端末表示）＋略称バッジ＋タイトル */}
-        <div className="flex items-center gap-2 sm:gap-3 min-w-0 shrink">
+        <div className="flex items-center gap-1.5 sm:gap-3 min-w-0 flex-1 lg:flex-initial">
           <button
             type="button"
             onClick={() => setMobileDrawerOpen(!isMobileDrawerOpen)}
             aria-expanded={isMobileDrawerOpen}
             aria-label="メニューを開閉"
             title="メニュー・目次・更新履歴"
-            className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-colors shrink-0 cursor-pointer"
+            className="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-colors shrink-0 cursor-pointer"
           >
             {isMobileDrawerOpen ? (
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4 sm:w-5 sm:h-5" />
             ) : (
-              <Menu className="w-5 h-5" />
+              <Menu className="w-4 h-4 sm:w-5 sm:h-5" />
             )}
           </button>
 
-          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-navy-800 text-white font-bold text-xs sm:text-sm flex items-center justify-center shrink-0 shadow-sm select-none">
+          <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg bg-navy-800 text-white font-bold text-[11px] sm:text-sm flex items-center justify-center shrink-0 shadow-sm select-none">
             {SITE_CONFIG.badgeCode}
           </div>
 
-          <div className="min-w-0">
-            <h1 className="font-bold text-navy-900 text-[13px] sm:text-base lg:text-[17px] truncate leading-tight">
-              {SITE_CONFIG.appName}
+          <div className="min-w-0 flex-1">
+            <h1 className="font-bold text-navy-900 text-xs sm:text-base lg:text-[17px] truncate leading-tight">
+              <span className="sm:hidden">{SITE_CONFIG.shortName} 試験対策</span>
+              <span className="hidden sm:inline">{SITE_CONFIG.appName}</span>
             </h1>
             <p className="hidden sm:block text-[11px] text-slate-500 truncate mt-0.5">
               {SITE_CONFIG.headerSubtitle}
@@ -224,7 +226,7 @@ export const Header: React.FC<HeaderProps> = ({
             role="switch"
             aria-checked={isPracticeMode}
             onClick={togglePracticeMode}
-            className={`inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-full border transition-all cursor-pointer select-none ${
+            className={`inline-flex items-center gap-1 sm:gap-2 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full border transition-all cursor-pointer select-none ${
               isPracticeMode
                 ? 'bg-emerald-50 border-emerald-300 text-emerald-900 shadow-sm'
                 : 'bg-slate-100 border-slate-200 text-slate-700 hover:bg-slate-200/70'
@@ -259,21 +261,21 @@ export const Header: React.FC<HeaderProps> = ({
           mobileFullWidthDropdown
         />
 
-        <div className="grid grid-cols-4 sm:flex items-center gap-1.5 shrink-0">
+        <div className="grid grid-cols-4 sm:flex items-center gap-1 sm:gap-1.5 shrink-0">
           <button
             type="button"
             onClick={() => onSelectView('review')}
             aria-current={activeView === 'review' ? 'page' : undefined}
-            className={`inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-full border text-[11px] font-bold transition-colors whitespace-nowrap cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-0.5 sm:gap-1 px-1.5 sm:px-2 py-1.5 rounded-full border text-[10.5px] sm:text-[11px] font-bold transition-colors whitespace-nowrap cursor-pointer ${
               activeView === 'review'
                 ? 'bg-amber-100 border-amber-400 text-amber-950'
                 : 'bg-white border-slate-200 text-slate-700 hover:bg-amber-50'
             }`}
           >
-            <Bookmark className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+            <Bookmark className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-600 shrink-0" />
             <span>復習</span>
             {markedCount > 0 && (
-              <span className="inline-flex items-center justify-center min-w-[16px] h-[16px] px-1 rounded-full bg-amber-600 text-white text-[10px] font-bold">
+              <span className="inline-flex items-center justify-center min-w-[15px] h-[15px] px-1 rounded-full bg-amber-600 text-white text-[9.5px] font-bold">
                 {markedCount}
               </span>
             )}
@@ -283,13 +285,13 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             onClick={() => onSelectView('formulas')}
             aria-current={activeView === 'formulas' ? 'page' : undefined}
-            className={`inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-full border text-[11px] font-bold transition-colors whitespace-nowrap cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-0.5 sm:gap-1 px-1.5 sm:px-2 py-1.5 rounded-full border text-[10.5px] sm:text-[11px] font-bold transition-colors whitespace-nowrap cursor-pointer ${
               activeView === 'formulas'
                 ? 'bg-teal-100 border-teal-400 text-teal-950'
                 : 'bg-white border-slate-200 text-slate-700 hover:bg-teal-50'
             }`}
           >
-            <Sigma className="w-3.5 h-3.5 text-teal-700 shrink-0" />
+            <Sigma className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-teal-700 shrink-0" />
             <span>公式</span>
           </button>
 
@@ -297,13 +299,13 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             onClick={() => onSelectView('step-guide')}
             aria-current={activeView === 'step-guide' ? 'page' : undefined}
-            className={`inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-full border text-[11px] font-bold transition-colors whitespace-nowrap cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-0.5 sm:gap-1 px-1.5 sm:px-2 py-1.5 rounded-full border text-[10.5px] sm:text-[11px] font-bold transition-colors whitespace-nowrap cursor-pointer ${
               activeView === 'step-guide'
                 ? 'bg-indigo-100 border-indigo-400 text-indigo-950'
                 : 'bg-white border-slate-200 text-slate-700 hover:bg-indigo-50'
             }`}
           >
-            <ListChecks className="w-3.5 h-3.5 text-indigo-700 shrink-0" />
+            <ListChecks className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-indigo-700 shrink-0" />
             <span>解法</span>
           </button>
 
@@ -311,13 +313,13 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             onClick={() => onSelectView('tables')}
             aria-current={activeView === 'tables' ? 'page' : undefined}
-            className={`inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-full border text-[11px] font-bold transition-colors whitespace-nowrap cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-0.5 sm:gap-1 px-1.5 sm:px-2 py-1.5 rounded-full border text-[10.5px] sm:text-[11px] font-bold transition-colors whitespace-nowrap cursor-pointer ${
               activeView === 'tables'
                 ? 'bg-sky-100 border-sky-400 text-sky-950'
                 : 'bg-white border-slate-200 text-slate-700 hover:bg-sky-50'
             }`}
           >
-            <Table2 className="w-3.5 h-3.5 text-sky-700 shrink-0" />
+            <Table2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-sky-700 shrink-0" />
             <span>頻出表</span>
           </button>
         </div>
@@ -446,10 +448,39 @@ export const Header: React.FC<HeaderProps> = ({
                       </button>
                     </div>
 
+                    {currentChapter.toc.notesItems &&
+                      currentChapter.toc.notesItems.length > 0 && (
+                        <div>
+                          <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
+                            {currentChapter.toc.notesSectionTitle ??
+                              'Section 1：講義ノートまとめ'}
+                          </div>
+                          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                            {currentChapter.toc.notesItems.map((item) => {
+                              const isCurrent = activeAnchorId === item.id;
+                              return (
+                                <button
+                                  key={item.id}
+                                  type="button"
+                                  onClick={() => handleMobileItemClick(item.id)}
+                                  className={`px-3 py-2 rounded-lg text-xs font-semibold text-left border transition-colors truncate cursor-pointer ${
+                                    isCurrent
+                                      ? 'bg-blue-50 text-blue-700 border-blue-300'
+                                      : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                                  }`}
+                                >
+                                  {item.shortLabel}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
+
                     <div>
                       <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
                         {currentChapter.toc.manualSectionTitle ??
-                          'Section 1：解法マニュアル'}
+                          'Section 2：解法マニュアル'}
                       </div>
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                         {currentChapter.toc.manualItems.map((item) => {
@@ -541,7 +572,9 @@ export const Header: React.FC<HeaderProps> = ({
                     className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-50 hover:bg-teal-50 border border-slate-200 hover:border-teal-300 text-xs font-semibold text-slate-700 hover:text-teal-900 transition-colors cursor-pointer"
                   >
                     <History className="w-3.5 h-3.5" />
-                    <span>バージョン変更履歴（v{__APP_VERSION__}）</span>
+                    <span>
+                      バージョン変更履歴（v{__APP_VERSION__}・{CHANGELOG[0]?.date}）
+                    </span>
                   </button>
                 </div>
               </div>

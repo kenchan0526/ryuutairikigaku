@@ -354,7 +354,7 @@ const StepGuidePageInner: React.FC<StepGuidePageProps> = ({
               再現性ステップ解法まとめ
             </h2>
             <p className="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-2xl">
-              到達度評価試験の全計算・設計分野について「使う値・参照表 → 計算式 → 出力値 → ミス防止・検算」の再現手順を1ページに集約しました。そのままA4で印刷／PDF保存して持ち込み・直前確認に活用できます。
+              流体力学の全{STEP_GUIDE_FIELDS.length}分野について「使う値・参照表 → 計算式 → 出力値 → ミス防止・検算」の再現手順を1ページに集約しました。そのままA4で印刷／PDF保存して直前確認に活用できます。
             </p>
           </div>
 
@@ -374,6 +374,11 @@ const StepGuidePageInner: React.FC<StepGuidePageProps> = ({
                 type="button"
                 onClick={() => setPrintScope('current')}
                 disabled={selectedFieldId === 'all'}
+                title={
+                  selectedFieldId === 'all'
+                    ? '下の分野タブから個別分野を選択すると有効になります'
+                    : '現在表示中の分野のみを印刷します'
+                }
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
                   effectivePrintScope === 'current'
                     ? 'bg-white text-indigo-950 shadow-sm'
@@ -394,6 +399,11 @@ const StepGuidePageInner: React.FC<StepGuidePageProps> = ({
                 全{STEP_GUIDE_FIELDS.length}分野をまとめて印刷
               </button>
             </div>
+            {selectedFieldId === 'all' && (
+              <p className="text-[11px] text-indigo-200/90 leading-snug lg:text-right px-1">
+                ※全分野表示中は「現在表示中の分野を印刷」が無効です（下の分野タブで絞り込むと有効になります）
+              </p>
+            )}
 
             <label className="inline-flex items-center gap-2 text-xs text-slate-200 cursor-pointer select-none px-1">
               <input

@@ -30,6 +30,7 @@ interface RevealState {
   allRevealed: boolean;
   revealedSteps: Record<number, boolean>;
   answerRevealed: boolean;
+  captionRevealed: boolean;
 }
 
 const INITIAL_REVEAL = (gen: number): RevealState => ({
@@ -37,6 +38,7 @@ const INITIAL_REVEAL = (gen: number): RevealState => ({
   allRevealed: false,
   revealedSteps: {},
   answerRevealed: false,
+  captionRevealed: false,
 });
 
 /**
@@ -144,7 +146,7 @@ const ProblemCardInner: React.FC<ProblemCardProps> = ({ problem }) => {
             } bg-slate-50 rounded-xl p-4 sm:p-5 border border-slate-200 text-sm sm:text-base text-slate-800 leading-relaxed space-y-2.5`}
           >
             <div className="text-xs font-bold uppercase tracking-wider text-navy-600 mb-1">
-              問題文・設計条件
+              問題文・与条件
             </div>
             {problem.statement}
           </div>
@@ -159,9 +161,37 @@ const ProblemCardInner: React.FC<ProblemCardProps> = ({ problem }) => {
                 {problem.diagram}
               </div>
               {problem.diagramCaption && (
-                <p className="mt-2 text-xs text-slate-500 text-center">
-                  {problem.diagramCaption}
-                </p>
+                <div className="mt-2 w-full">
+                  {isPracticeMode &&
+                  !activeReveal.allRevealed &&
+                  !activeReveal.captionRevealed ? (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        updateReveal((s) => ({ ...s, captionRevealed: true }))
+                      }
+                      aria-label="図キャプションを表示"
+                      className="group/mask relative w-full py-1 px-2 rounded-md cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                    >
+                      <p
+                        aria-hidden="true"
+                        className="text-xs text-slate-500 text-center practice-mask-content"
+                      >
+                        {problem.diagramCaption}
+                      </p>
+                      <span className="absolute inset-0 flex items-center justify-center">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/95 border border-slate-300 text-[10px] font-bold text-slate-700 shadow-sm">
+                          <Eye className="w-3 h-3 text-emerald-600" />
+                          キャプションをヒント表示
+                        </span>
+                      </span>
+                    </button>
+                  ) : (
+                    <p className="text-xs text-slate-500 text-center practice-revealed">
+                      {problem.diagramCaption}
+                    </p>
+                  )}
+                </div>
               )}
             </div>
           )}

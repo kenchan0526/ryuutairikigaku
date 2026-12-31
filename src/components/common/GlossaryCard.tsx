@@ -21,13 +21,13 @@ const ITEM_KIND_META: Record<
     className: 'bg-blue-50 text-blue-800 border-blue-200',
   },
   table: {
-    label: '表引き・Excel',
+    label: '表引き・数表',
     className: 'bg-emerald-50 text-emerald-800 border-emerald-200',
   },
 };
 
 /**
- * 第5章（自習課題① [1-1]〜[1-34]）・2025本試問1用 一問一答コンポーネント
+ * 第6章（頻出用語・基礎確認）用 一問一答コンポーネント
  * - 演習モード時は改良マスク＋blur（aria-hidden + pointer-events-none + キーボード対応button）
  * - item.extraTool は解答ぼかし枠の外側に独立描画し、演習モード中でも操作可能
  */

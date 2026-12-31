@@ -1,7 +1,9 @@
 import React from 'react';
 import { getChapterMeta } from '../data/chaptersMeta';
+import { CH2_LECTURE_NOTES } from '../data/lectureNotesData';
 import { CH2_FLOWCHART_STEPS, CH2_PROBLEMS } from '../data/chapter2';
 import { ChapterBanner } from '../components/common/ChapterBanner';
+import { LectureNotesSection } from '../components/common/LectureNotesSection';
 import { StepFlowchart } from '../components/common/StepFlowchart';
 import { ProblemCard } from '../components/common/ProblemCard';
 
@@ -11,6 +13,13 @@ const Chapter2Inner: React.FC = () => {
   return (
     <div className="space-y-8">
       <ChapterBanner chapter={meta} />
+
+      <LectureNotesSection
+        id="ch2-notes"
+        chapterLabel="第2章"
+        lectureRange="講義ノート 第4〜6回（p.10〜18）"
+        blocks={CH2_LECTURE_NOTES}
+      />
 
       <section id="ch2-flow" className="scroll-mt-44 lg:scroll-mt-36 space-y-4">
         <StepFlowchart

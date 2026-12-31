@@ -2,7 +2,8 @@ import type { ChapterId, ChapterMeta } from '../types/content';
 
 /**
  * 全章メタデータ（講義ノート第2回〜第14回＋定期試験過去問準拠の全6章構成）
- * 章を追加・編集する際は src/types/content.ts の ChapterId と同期させてください。
+ * - 第1〜5章は Section 1（講義ノートまとめ）／Section 2（解法マニュアル）／Section 3（頻出演習・過去問）の3部構成
+ * - 各問題タイトルは chapter1〜6.tsx の本文タイトルと完全一致させています
  */
 export const CHAPTERS_META: ChapterMeta[] = [
   {
@@ -18,8 +19,16 @@ export const CHAPTERS_META: ChapterMeta[] = [
     description:
       '連続体の仮定、粘性（ニュートンの粘性法則）、圧縮性と音速、静水圧とマノメータ、長方形水門の全水圧と圧力中心、浮力、表面張力（ラプラスの式・メニスカス）を講義ノートの記号と手順で整理します。',
     toc: {
-      manualSectionTitle: 'Section 1：解法マニュアル',
-      problemSectionTitle: 'Section 2：頻出演習・過去問',
+      notesSectionTitle: 'Section 1：講義ノートまとめ',
+      notesItems: [
+        {
+          id: 'ch1-notes',
+          label: '講義ノートまとめ（第2〜4回）',
+          shortLabel: '講義ノート',
+        },
+      ],
+      manualSectionTitle: 'Section 2：解法マニュアル',
+      problemSectionTitle: 'Section 3：頻出演習・過去問',
       manualItems: [
         {
           id: 'ch1-flow',
@@ -37,7 +46,7 @@ export const CHAPTERS_META: ChapterMeta[] = [
         {
           id: 'q1-2',
           numberLabel: '問1-2',
-          title: '単管・U字管・傾斜マノメータの差圧導出',
+          title: '傾斜マノメータの差圧導出（2021年 定期試験 [1]）',
           typeBadge: '定期試験[1]',
         },
         {
@@ -55,7 +64,7 @@ export const CHAPTERS_META: ChapterMeta[] = [
         {
           id: 'q1-5',
           numberLabel: '問1-5',
-          title: 'ガラス管のメニスカス上昇と最小管径（教科書P.25 ex6）',
+          title: 'ガラス管のメニスカス上昇と最小管径（講義ノート指定例題）',
           typeBadge: '講義注目',
         },
       ],
@@ -74,8 +83,16 @@ export const CHAPTERS_META: ChapterMeta[] = [
     description:
       '定常・非定常流れ、流線・流脈線・流跡線と流線の方程式、連続の式、ベルヌーイの定理（3形式）、トリチェリの定理に加え、定期試験の超頻出テーマであるピトー管・水平／鉛直ベンチュリ管を徹底攻略します。',
     toc: {
-      manualSectionTitle: 'Section 1：解法マニュアル',
-      problemSectionTitle: 'Section 2：頻出演習・過去問',
+      notesSectionTitle: 'Section 1：講義ノートまとめ',
+      notesItems: [
+        {
+          id: 'ch2-notes',
+          label: '講義ノートまとめ（第4〜6回）',
+          shortLabel: '講義ノート',
+        },
+      ],
+      manualSectionTitle: 'Section 2：解法マニュアル',
+      problemSectionTitle: 'Section 3：頻出演習・過去問',
       manualItems: [
         {
           id: 'ch2-flow',
@@ -87,25 +104,25 @@ export const CHAPTERS_META: ChapterMeta[] = [
         {
           id: 'q2-1',
           numberLabel: '問2-1',
-          title: 'ピトー静圧管＋マノメータによる流速測定',
+          title: 'ピトー静圧管＋マノメータによる流速測定（定期試験 問2 パターン）',
           typeBadge: '定期試験 問2',
         },
         {
           id: 'q2-2',
           numberLabel: '問2-2',
-          title: '水平ベンチュリ管＋水銀U字管マノメータの流量',
+          title: '水平ベンチュリ管＋水銀U字管マノメータの差圧・流量・流速',
           typeBadge: '定期試験 問4',
         },
         {
           id: 'q2-3',
           numberLabel: '問2-3',
-          title: '鉛直ベンチュリ管＋水銀U字管の流量（2022定期試験）',
+          title: '鉛直ベンチュリ管＋水銀U字管の流量（2022年 定期試験 [2]）',
           typeBadge: '定期試験 最頻出',
         },
         {
           id: 'q2-4',
           numberLabel: '問2-4',
-          title: '流線の方程式と非定常流れの流線・流跡線・流脈線',
+          title: '流線の方程式と非定常2次元流れの流線・流跡線・流脈線',
           typeBadge: '演習・記述頻出',
         },
       ],
@@ -124,8 +141,16 @@ export const CHAPTERS_META: ChapterMeta[] = [
     description:
       '検査体積を用いた運動量保存則（流体が受ける力 F と壁・物体が受ける反作用 F\' の区別）、噴流衝突（垂直・傾斜・半球・円錐）、水平曲がり管、円柱後流の速度欠損と抗力、角運動量（回転スプリンクラー）、揚力・抗力を扱います。',
     toc: {
-      manualSectionTitle: 'Section 1：解法マニュアル',
-      problemSectionTitle: 'Section 2：頻出演習・過去問',
+      notesSectionTitle: 'Section 1：講義ノートまとめ',
+      notesItems: [
+        {
+          id: 'ch3-notes',
+          label: '講義ノートまとめ（第6〜7回）',
+          shortLabel: '講義ノート',
+        },
+      ],
+      manualSectionTitle: 'Section 2：解法マニュアル',
+      problemSectionTitle: 'Section 3：頻出演習・過去問',
       manualItems: [
         {
           id: 'ch3-flow',
@@ -137,7 +162,7 @@ export const CHAPTERS_META: ChapterMeta[] = [
         {
           id: 'q3-1',
           numberLabel: '問3-1',
-          title: '噴流の衝突力（傾斜平板・半球・円錐容器の完全比較）',
+          title: '噴流の衝突力（垂直平板・半球・円錐容器・傾斜平板の総整理）',
           typeBadge: '定期試験 問3',
         },
         {
@@ -174,8 +199,16 @@ export const CHAPTERS_META: ChapterMeta[] = [
     description:
       '定期試験問1に毎回出題されるレイノルズの相似則、講義固有定義のフルード数・バッキンガムのπ定理、円管内層流（ポアズイユ流れ）、ダルシー・ワイズバッハの式と各種局所損失、ポンプ揚水配管系を体系的に攻略します。',
     toc: {
-      manualSectionTitle: 'Section 1：解法マニュアル',
-      problemSectionTitle: 'Section 2：頻出演習・過去問',
+      notesSectionTitle: 'Section 1：講義ノートまとめ',
+      notesItems: [
+        {
+          id: 'ch4-notes',
+          label: '講義ノートまとめ（第8〜11回）',
+          shortLabel: '講義ノート',
+        },
+      ],
+      manualSectionTitle: 'Section 2：解法マニュアル',
+      problemSectionTitle: 'Section 3：頻出演習・過去問',
       manualItems: [
         {
           id: 'ch4-flow',
@@ -187,19 +220,19 @@ export const CHAPTERS_META: ChapterMeta[] = [
         {
           id: 'q4-1',
           numberLabel: '問4-1',
-          title: 'レイノルズの相似則（自動車・航空機模型の流速換算）',
+          title: 'レイノルズの相似則（2022年 定期試験 [1]）',
           typeBadge: '定期試験 問1',
         },
         {
           id: 'q4-2',
           numberLabel: '問4-2',
-          title: 'バッキンガムのπ定理と円管内ポアズイユ流れの導出',
+          title: 'バッキンガムの π 定理と円管内ポアズイユ流れの導出',
           typeBadge: '講義 第8〜9回',
         },
         {
           id: 'q4-3',
           numberLabel: '問4-3',
-          title: '入口損失と管摩擦損失を含む斜め円管の流出速度（講義p.41）',
+          title: '入口損失と管摩擦損失を含む斜め円管の流出速度（講義ノート p.41 例題）',
           typeBadge: '講義例題',
         },
         {
@@ -224,8 +257,16 @@ export const CHAPTERS_META: ChapterMeta[] = [
     description:
       'ラグランジュ微分、完全流体とオイラーの運動方程式、渦度と循環、クッタ・ジューコフスキーの定理（L = -ρUΓ）、定期試験問5の超頻出「渦なし判定と速度ポテンシャル φ」、複素速度ポテンシャルと円柱まわりの流れを整理します。',
     toc: {
-      manualSectionTitle: 'Section 1：解法マニュアル',
-      problemSectionTitle: 'Section 2：頻出演習・過去問',
+      notesSectionTitle: 'Section 1：講義ノートまとめ',
+      notesItems: [
+        {
+          id: 'ch5-notes',
+          label: '講義ノートまとめ（第11〜14回）',
+          shortLabel: '講義ノート',
+        },
+      ],
+      manualSectionTitle: 'Section 2：解法マニュアル',
+      problemSectionTitle: 'Section 3：頻出演習・過去問',
       manualItems: [
         {
           id: 'ch5-flow',
@@ -237,7 +278,7 @@ export const CHAPTERS_META: ChapterMeta[] = [
         {
           id: 'q5-1',
           numberLabel: '問5-1',
-          title: '2次元流れの連続式・渦なし判定と速度ポテンシャル φ 導出',
+          title: '2次元流れの連続式・渦なし判定と速度ポテンシャル φ の導出（定期試験 問5）',
           typeBadge: '定期試験 問5',
         },
         {

@@ -15,6 +15,7 @@ import type {
 } from './types/content';
 import { SITE_CONFIG } from './config/siteConfig';
 import { CHAPTERS_META, getChapterMeta } from './data/chaptersMeta';
+import { CHANGELOG } from './data/changelog';
 import { findCatalogEntryById } from './data/searchIndex';
 import { PracticeModeProvider } from './context/PracticeModeContext';
 import { ReviewMarkProvider } from './context/ReviewMarkContext';
@@ -77,6 +78,7 @@ function resolveRouteFromHash(rawHash: string): {
 
   for (const ch of CHAPTERS_META) {
     const allIds = [
+      ...(ch.toc.notesItems ?? []).map((n) => n.id),
       ...ch.toc.manualItems.map((m) => m.id),
       ...ch.toc.problemItems.map((p) => p.id),
     ];
@@ -153,6 +155,7 @@ const AppContent: React.FC = () => {
   const chapterAnchorIds = useMemo(() => {
     if (!currentChapter) return [];
     return [
+      ...(currentChapter.toc.notesItems ?? []).map((n) => n.id),
       ...currentChapter.toc.manualItems.map((m) => m.id),
       ...currentChapter.toc.problemItems.map((p) => p.id),
     ];
@@ -273,6 +276,7 @@ const AppContent: React.FC = () => {
       if (isChapterId(view)) {
         const nextMeta = getChapterMeta(view);
         const firstAnchor =
+          nextMeta.toc.notesItems?.[0]?.id ??
           nextMeta.toc.manualItems[0]?.id ??
           nextMeta.toc.problemItems[0]?.id ??
           '';
@@ -319,6 +323,7 @@ const AppContent: React.FC = () => {
       if (isChapterId(nextView)) {
         const nextMeta = getChapterMeta(nextView);
         const firstAnchor =
+          nextMeta.toc.notesItems?.[0]?.id ??
           nextMeta.toc.manualItems[0]?.id ??
           nextMeta.toc.problemItems[0]?.id ??
           '';
@@ -388,9 +393,22 @@ const AppContent: React.FC = () => {
 
     const updateActiveAnchor = () => {
       rafId = null;
+
+      // 章コンポーネントの遅延読込中、またはページ最上部（章遷移直後）は常に章頭をハイライトする
+      const firstEl = document.getElementById(chapterAnchorIds[0]);
+      if (!firstEl || window.scrollY < 40) {
+        const headId = chapterAnchorIds[0];
+        if (headId !== lastActiveAnchorRef.current) {
+          lastActiveAnchorRef.current = headId;
+          setActiveAnchorId(headId);
+        }
+        return;
+      }
+
       const scrolledToBottom =
+        document.documentElement.scrollHeight > window.innerHeight + 80 &&
         window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 24;
+          document.documentElement.scrollHeight - 24;
 
       let current = chapterAnchorIds[0];
       if (scrolledToBottom) {
@@ -472,7 +490,12 @@ const AppContent: React.FC = () => {
     }
 
     if (activeView === 'formulas') {
-      return <FormulaSheetView onSelectChapter={handleSelectChapter} />;
+      return (
+        <FormulaSheetView
+          onSelectChapter={handleSelectChapter}
+          onJumpToItem={handleJumpToItem}
+        />
+      );
     }
 
     if (activeView === 'step-guide') {
@@ -566,10 +589,14 @@ const AppContent: React.FC = () => {
               className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 hover:bg-teal-50 border border-slate-200 hover:border-teal-300 text-slate-600 hover:text-teal-900 font-mono text-[11px] font-semibold transition-colors cursor-pointer"
             >
               <History className="w-3 h-3" />
-              <span>v{__APP_VERSION__} 更新履歴</span>
+              <span>
+                v{__APP_VERSION__}（{CHANGELOG[0]?.date} 更新）
+              </span>
             </button>
           </div>
-          <div>オフライン完全対応 PWA ／ ローカル KaTeX 数式描画</div>
+          <div className="text-center sm:text-right">
+            オフライン対応 PWA（初回読込後に全6章・数式・各種横断ビューを閲覧可能）
+          </div>
         </div>
       </footer>
 

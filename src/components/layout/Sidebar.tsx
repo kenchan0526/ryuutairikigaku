@@ -61,10 +61,39 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </div>
           </div>
 
-          {/* Section 1：解法マニュアル */}
+          {/* Section 1：講義ノートまとめ（第1〜5章） */}
+          {chapter.toc.notesItems && chapter.toc.notesItems.length > 0 && (
+            <div>
+              <div className="text-[11px] font-bold text-slate-500 tracking-normal px-2 mb-1.5 leading-snug">
+                {chapter.toc.notesSectionTitle ?? 'Section 1：講義ノートまとめ'}
+              </div>
+              <ul className="space-y-1">
+                {chapter.toc.notesItems.map((item) => {
+                  const isActive = activeAnchorId === item.id;
+                  return (
+                    <li key={item.id}>
+                      <button
+                        type="button"
+                        onClick={() => onJumpToAnchor(item.id)}
+                        className={`w-full text-left px-3 py-2 rounded-r-lg text-xs transition-all cursor-pointer ${
+                          isActive
+                            ? 'bg-blue-50 text-blue-700 font-semibold border-l-[3px] border-blue-600'
+                            : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 border-l-[3px] border-transparent'
+                        }`}
+                      >
+                        {item.label}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+
+          {/* 解法マニュアル／出題傾向 */}
           <div>
             <div className="text-[11px] font-bold text-slate-500 tracking-normal px-2 mb-1.5 leading-snug">
-              {chapter.toc.manualSectionTitle ?? 'Section 1：解法マニュアル'}
+              {chapter.toc.manualSectionTitle ?? 'Section 2：解法マニュアル'}
             </div>
             <ul className="space-y-1">
               {chapter.toc.manualItems.map((item) => {
@@ -88,10 +117,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </ul>
           </div>
 
-          {/* Section 2：問題解説 */}
+          {/* 頻出演習・過去問／一問一答 */}
           <div>
             <div className="text-[11px] font-bold text-slate-500 tracking-normal px-2 mb-1.5 leading-snug">
-              {chapter.toc.problemSectionTitle ?? 'Section 2：問題解説'}
+              {chapter.toc.problemSectionTitle ?? 'Section 3：頻出演習・過去問'}
             </div>
             <ul className="space-y-1">
               {chapter.toc.problemItems.map((prob) => {

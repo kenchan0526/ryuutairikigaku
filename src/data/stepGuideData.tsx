@@ -218,6 +218,14 @@ export const STEP_GUIDE_FIELDS: StepGuideField[] = [
         output: <>模型実験の必要流速 <MathTex tex="U_2\,[\text{m/s}]" />。</>,
         caution: 'km/h → m/s（÷3.6）の換算忘れと、縮尺 1/6 のときの L₁/L₂ = 6 の逆数ミスに注意。',
       },
+      {
+        stepLabel: 'STEP 2',
+        title: 'バッキンガムの π 定理で無次元数 c = a − b を導出する',
+        inputsAndRefs: '関与物理量 a 個・基本次元（L, M, T）b 個を数え、指数連立方程式を解く。',
+        formulas: <MathTex tex="\pi = U^p L^q \rho^r \mu^s = L^{p+q-3r-s} M^{r+s} T^{-p-s} \;\Rightarrow\; \pi = \frac{\rho U L}{\mu} = Re" display />,
+        output: <>独立な無次元数 <MathTex tex="\pi" />（レイノルズ数・フルード数 <MathTex tex="Fr = U^2/(gL)" /> 等）。</>,
+        caution: '講義ノート p.28 のフルード数定義は平方根なしの U²/(gL) である点に注意。',
+      },
     ],
   },
   {

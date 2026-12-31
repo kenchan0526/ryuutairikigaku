@@ -94,7 +94,7 @@ export const SearchBox: React.FC<SearchBoxProps> = ({
 
   const results = useMemo(() => searchCatalog(query), [query]);
   const hasQuery = query.trim().length > 0;
-  const showDropdown = isOpen && hasQuery;
+  const showDropdown = isOpen;
 
   // 結果が変わったときに範囲外の activeIndex を補正する派生値
   const safeActiveIndex =
@@ -215,18 +215,43 @@ export const SearchBox: React.FC<SearchBoxProps> = ({
               : 'absolute left-0 right-0 md:right-auto md:w-[460px]'
           }`}
         >
-          {/* 件数ヘッダー */}
-          <div className="px-3.5 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2 text-xs text-slate-600 shrink-0">
-            <span>
-              検索結果：
-              <strong className="text-navy-900">{results.length}件</strong>
-            </span>
-            <span className="hidden sm:inline text-[11px] text-slate-400">
-              ↑↓ 選択 ／ Enter ジャンプ ／ Esc 閉じる
-            </span>
-          </div>
+          {/* 件数ヘッダー / 空欄おすすめ候補 */}
+          {!hasQuery ? (
+            <div className="p-4 space-y-2.5">
+              <div className="text-xs font-bold text-slate-600">
+                おすすめ検索キーワード（本文・用語・解説も横断検索）
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {QUICK_HINTS.map((hint) => (
+                  <button
+                    key={hint}
+                    type="button"
+                    onClick={() => {
+                      setQuery(hint);
+                      setActiveIndex(0);
+                      setIsOpen(true);
+                      inputRef.current?.focus();
+                    }}
+                    className="px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 transition-colors cursor-pointer"
+                  >
+                    {hint}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <>
+              <div className="px-3.5 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2 text-xs text-slate-600 shrink-0">
+                <span>
+                  検索結果：
+                  <strong className="text-navy-900">{results.length}件</strong>
+                </span>
+                <span className="hidden sm:inline text-[11px] text-slate-400">
+                  ↑↓ 選択 ／ Enter ジャンプ ／ Esc 閉じる
+                </span>
+              </div>
 
-          {results.length === 0 ? (
+              {results.length === 0 ? (
             <div className="p-5 text-center space-y-3">
               <div className="text-sm font-bold text-slate-700">
                 「{query.trim()}」に一致する結果が見つかりませんでした
@@ -300,6 +325,8 @@ export const SearchBox: React.FC<SearchBoxProps> = ({
                 </li>
               )}
             </ul>
+          )}
+            </>
           )}
         </div>
       )}

@@ -180,7 +180,7 @@ const WaterGateSvg = () => (
 export const CH1_PROBLEMS: ProblemItem[] = [
   {
     id: 'q1-1',
-    numberBadge: '問 1-1',
+    numberBadge: '問1-1',
     title: '斜面を滑る平板の終端速度（ニュートンの粘性法則）',
     typeTags: ['粘性', '演習第1回 頻出'],
     sourceNote: '2023年度 流体力学演習 第1回 問4（講義ノート p.1〜2 準拠）',
@@ -259,7 +259,7 @@ export const CH1_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q1-2',
-    numberBadge: '問 1-2',
+    numberBadge: '問1-2',
     title: '傾斜マノメータの差圧導出（2021年 定期試験 [1]）',
     typeTags: ['静水圧', '定期試験 過去問'],
     sourceNote: '2021年1月13日 定期試験 [1]（講義ノート p.5〜7 準拠）',
@@ -327,7 +327,7 @@ export const CH1_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q1-3',
-    numberBadge: '問 1-3',
+    numberBadge: '問1-3',
     title: '長方形水門の全水圧と圧力中心・固定力',
     typeTags: ['静水圧', '水門・圧力中心'],
     sourceNote: '2023年度 流体力学演習 第2回 問4（講義ノート p.7〜8 準拠）',
@@ -343,7 +343,7 @@ export const CH1_PROBLEMS: ProblemItem[] = [
       </p>
     ),
     diagram: <WaterGateSvg />,
-    diagramCaption: '図1-2：ピン固定水門 AB の静水圧分布・図心 y_G・圧力中心 y_c',
+    diagramCaption: '図1-3：ピン固定水門 AB の静水圧分布・図心 y_G・圧力中心 y_c',
     steps: [
       {
         stepLabel: 'STEP 1',
@@ -405,7 +405,7 @@ export const CH1_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q1-4',
-    numberBadge: '問 1-4',
+    numberBadge: '問1-4',
     title: '死海に浮かぶ氷山（浮力と水面上の体積）',
     typeTags: ['浮力', '演習第3回 頻出'],
     sourceNote: '平成30年度・2021年度 流体力学演習 第3回（講義ノート p.9 準拠）',
@@ -472,7 +472,7 @@ export const CH1_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q1-5',
-    numberBadge: '問 1-5',
+    numberBadge: '問1-5',
     title: 'ガラス管のメニスカス上昇と最小管径（講義ノート指定例題）',
     typeTags: ['表面張力', 'メニスカス', '講義ノート注目'],
     sourceNote: '講義ノート p.9「P.25 ex6 やっておいて メニスカスよくでる」／教科書 第2章 Example 6',

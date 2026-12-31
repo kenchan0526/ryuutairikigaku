@@ -58,17 +58,17 @@ export const CH2_FLOWCHART_STEPS: FlowchartStep[] = [
 ];
 
 const PitotTubeSvg = () => (
-  <ScrollableSvgBox minWidthClass="min-w-[400px]">
+  <ScrollableSvgBox minWidthClass="min-w-[420px]">
     <svg
-      viewBox="0 0 440 200"
-      className="w-full max-w-[440px] h-auto select-none mx-auto"
+      viewBox="0 0 460 205"
+      className="w-full max-w-[460px] h-auto select-none mx-auto"
       role="img"
       aria-label="ピトー静圧管とU字管マノメータの模式図"
     >
       {/* 流れ矢印 */}
       <line x1="25" y1="52" x2="88" y2="52" stroke="#0284c7" strokeWidth="2.5" markerEnd="url(#arrow-blue)" />
       <line x1="25" y1="78" x2="88" y2="78" stroke="#0284c7" strokeWidth="2.5" markerEnd="url(#arrow-blue)" />
-      <text x="55" y="42" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0369a1">
+      <text x="58" y="40" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0369a1">
         流速 <tspan className="math-var">v</tspan><tspan baselineShift="sub" fontSize="9">2</tspan> (密度 <tspan className="math-var">ρ</tspan>)
       </text>
       {/* ピトー管外管・内管 */}
@@ -96,7 +96,7 @@ const PitotTubeSvg = () => (
       <text x="306" y="145" fontSize="12" fontWeight="700" fill="#dc2626">
         液柱差 <tspan className="math-var">h</tspan>
       </text>
-      <text x="320" y="176" fontSize="11" fontWeight="600" fill="#334e68">
+      <text x="296" y="182" fontSize="11" fontWeight="600" fill="#334e68">
         マノメータ液（密度 <tspan className="math-var">ρ</tspan><tspan baselineShift="sub" fontSize="9">w</tspan>）
       </text>
     </svg>
@@ -104,10 +104,10 @@ const PitotTubeSvg = () => (
 );
 
 const VerticalVenturiSvg = () => (
-  <ScrollableSvgBox minWidthClass="min-w-[400px]">
+  <ScrollableSvgBox minWidthClass="min-w-[420px]">
     <svg
-      viewBox="0 0 420 225"
-      className="w-full max-w-[420px] h-auto select-none mx-auto"
+      viewBox="0 0 450 225"
+      className="w-full max-w-[450px] h-auto select-none mx-auto"
       role="img"
       aria-label="鉛直上向きベンチュリ管と水銀U字管マノメータの模式図"
     >
@@ -144,7 +144,7 @@ const VerticalVenturiSvg = () => (
 export const CH2_PROBLEMS: ProblemItem[] = [
   {
     id: 'q2-1',
-    numberBadge: '問 2-1',
+    numberBadge: '問2-1',
     title: 'ピトー静圧管＋マノメータによる流速測定（定期試験 問2 パターン）',
     typeTags: ['ピトー管', '定期試験 問2 超頻出'],
     sourceNote: '平成20・22年 定期試験 問2（講義ノート p.15〜16 準拠）',
@@ -209,7 +209,7 @@ export const CH2_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q2-2',
-    numberBadge: '問 2-2',
+    numberBadge: '問2-2',
     title: '水平ベンチュリ管＋水銀U字管マノメータの差圧・流量・流速',
     typeTags: ['ベンチュリ管', '演習第4回・定期試験'],
     sourceNote: '2020・2021年度 流体力学演習 第4回 問3（講義ノート p.17〜18 準拠）',
@@ -275,7 +275,7 @@ export const CH2_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q2-3',
-    numberBadge: '問 2-3',
+    numberBadge: '問2-3',
     title: '鉛直ベンチュリ管＋水銀U字管の流量（2022年 定期試験 [2]）',
     typeTags: ['鉛直ベンチュリ', '定期試験 最頻出'],
     sourceNote: '2022年1月19日 定期試験 [2]（H18・H19・H21・H26・H27 と同型）',
@@ -293,7 +293,7 @@ export const CH2_PROBLEMS: ProblemItem[] = [
       </p>
     ),
     diagram: <VerticalVenturiSvg />,
-    diagramCaption: '図2-2：鉛直上向きベンチュリ管と水銀U字管マノメータ（高低差 z₂−z₁ は相殺）',
+    diagramCaption: '図2-3：鉛直上向きベンチュリ管と水銀U字管マノメータ（高低差 z₂−z₁ は相殺）',
     steps: [
       {
         stepLabel: 'STEP 1',
@@ -356,7 +356,7 @@ export const CH2_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q2-4',
-    numberBadge: '問 2-4',
+    numberBadge: '問2-4',
     title: '流線の方程式と非定常2次元流れの流線・流跡線・流脈線',
     typeTags: ['流線方程式', '演習第3・4回 頻出'],
     sourceNote: '2020年度第4回問1／2021年度第3回問3（講義ノート p.10〜11 準拠）',

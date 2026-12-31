@@ -29,6 +29,8 @@ export interface SearchCatalogEntry {
   kind: SearchEntryKind;
   tags: string[];
   keywords: string[];
+  /** 本文・解説・講義ノートまとめからの全文検索用テキスト */
+  bodyText?: string;
   isReviewable?: boolean;
   formulaSheetAnchor?: string;
 }
@@ -55,6 +57,8 @@ export interface TocProblemItem {
 }
 
 export interface ChapterToc {
+  notesSectionTitle?: string;
+  notesItems?: TocManualItem[];
   manualSectionTitle?: string;
   problemSectionTitle?: string;
   manualItems: TocManualItem[];

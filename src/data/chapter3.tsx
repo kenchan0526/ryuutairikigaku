@@ -62,10 +62,10 @@ export const CH3_FLOWCHART_STEPS: FlowchartStep[] = [
 ];
 
 const BendPipeSvg = () => (
-  <ScrollableSvgBox minWidthClass="min-w-[400px]">
+  <ScrollableSvgBox minWidthClass="min-w-[420px]">
     <svg
-      viewBox="0 0 420 200"
-      className="w-full max-w-[420px] h-auto select-none mx-auto"
+      viewBox="0 0 445 200"
+      className="w-full max-w-[445px] h-auto select-none mx-auto"
       role="img"
       aria-label="水平90度曲がり管（ベンド管）の検査体積と作用力の模式図"
     >
@@ -104,10 +104,10 @@ const BendPipeSvg = () => (
 );
 
 const WakeDragSvg = () => (
-  <ScrollableSvgBox minWidthClass="min-w-[400px]">
+  <ScrollableSvgBox minWidthClass="min-w-[450px]">
     <svg
-      viewBox="0 0 430 185"
-      className="w-full max-w-[430px] h-auto select-none mx-auto"
+      viewBox="0 0 485 185"
+      className="w-full max-w-[485px] h-auto select-none mx-auto"
       role="img"
       aria-label="円柱後流の速度欠損分布と検査体積（流線境界）の模式図"
     >
@@ -142,7 +142,7 @@ const WakeDragSvg = () => (
 export const CH3_PROBLEMS: ProblemItem[] = [
   {
     id: 'q3-1',
-    numberBadge: '問 3-1',
+    numberBadge: '問3-1',
     title: '噴流の衝突力（垂直平板・半球・円錐容器・傾斜平板の総整理）',
     typeTags: ['噴流衝突', '定期試験 問3 最頻出'],
     sourceNote: '講義ノート p.20〜21 ／ 定期試験 H18・H20・H21・H22・H26・H27 問3',
@@ -223,7 +223,7 @@ export const CH3_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q3-2',
-    numberBadge: '問 3-2',
+    numberBadge: '問3-2',
     title: '水平曲がり管（ベンド管）に働く力の導出と数値計算',
     typeTags: ['曲がり管', '定期試験・演習第5回'],
     sourceNote: '2020・2021年度 演習第5回問1／2021年定期試験[3]（講義ノート p.18〜19 準拠）',
@@ -239,7 +239,7 @@ export const CH3_PROBLEMS: ProblemItem[] = [
       </p>
     ),
     diagram: <BendPipeSvg />,
-    diagramCaption: '図3-1：水平90°曲がり管の検査体積と管が受ける力 f',
+    diagramCaption: '図3-2：水平90°曲がり管の検査体積と管が受ける力 f',
     steps: [
       {
         stepLabel: 'STEP 1',
@@ -308,7 +308,7 @@ export const CH3_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q3-3',
-    numberBadge: '問 3-3',
+    numberBadge: '問3-3',
     title: '円柱後流の速度欠損分布から求める抗力（検査体積法）',
     typeTags: ['後流抗力', '講義ノート・定期試験'],
     sourceNote: '講義ノート p.22 ／ H19定期試験問3 ／ 2021・2023演習 頻出',
@@ -325,7 +325,7 @@ export const CH3_PROBLEMS: ProblemItem[] = [
       </p>
     ),
     diagram: <WakeDragSvg />,
-    diagramCaption: '図3-2：講義ノート p.22 の円柱後流速度欠損分布と流線検査体積',
+    diagramCaption: '図3-3：講義ノート p.22 の円柱後流速度欠損分布と流線検査体積',
     steps: [
       {
         stepLabel: 'STEP 1',
@@ -387,7 +387,7 @@ export const CH3_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q3-4',
-    numberBadge: '問 3-4',
+    numberBadge: '問3-4',
     title: '回転スプリンクラーのトルクと回転数（角運動量保存則）',
     typeTags: ['角運動量', '演習第4・5回 頻出'],
     sourceNote: '2020・2021年度第4回問4／2022年度第5回問1（講義ノート p.24〜25 準拠）',

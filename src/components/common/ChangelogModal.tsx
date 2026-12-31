@@ -75,7 +75,7 @@ export const ChangelogModal: React.FC<ChangelogModalProps> = ({
               バージョン変更履歴
             </h2>
             <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-teal-100 border border-teal-200 text-teal-900 text-[11px] font-bold shrink-0">
-              v{__APP_VERSION__}
+              v{__APP_VERSION__}（{CHANGELOG[0]?.date}）
             </span>
           </div>
 
@@ -91,6 +91,20 @@ export const ChangelogModal: React.FC<ChangelogModalProps> = ({
 
         {/* 本文 */}
         <div className="overflow-y-auto max-h-[65vh] px-5 py-4 space-y-5 thin-scrollbar">
+          {/* PWA オフライン範囲の明記 */}
+          <div className="rounded-xl bg-sky-50/80 border border-sky-200 p-3.5 text-xs text-sky-950 leading-relaxed space-y-1">
+            <div className="font-bold text-sky-900">
+              オフライン動作（PWA）の対応範囲
+            </div>
+            <p>
+              初回読み込み完了後（Service Worker キャッシュ完了後）は、
+              <strong>
+                全6章（講義ノートまとめ・解法マニュアル・頻出演習／過去問・用語集）、公式シート、ステップ解法、頻出表、およびローカル同梱の KaTeX 数式描画
+              </strong>
+              がオフライン環境でもそのまま閲覧・検索・演習できます（外部サイトへのリンクのみオンライン接続が必要です）。
+            </p>
+          </div>
+
           {CHANGELOG.map((entry, idx) => {
             const isLatest = idx === 0;
             return (
