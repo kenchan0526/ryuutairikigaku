@@ -1,7 +1,7 @@
 {
   "name": "ryuutairikigaku",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "流体力学 ステップ解法＆試験対策問題集（オフライン対応PWA・KaTeX・演習モード・A4印刷対応）",
   "type": "module",
   "scripts": {

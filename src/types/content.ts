@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
  * 科目ごとの章識別子
  * 章を増やすときは 'ch3' | 'ch4' | ... のように追加してください。
  */
-export type ChapterId = 'ch1' | 'ch2';
+export type ChapterId = 'ch1' | 'ch2' | 'ch3' | 'ch4' | 'ch5' | 'ch6';
 
 /** 画面全体のアクティブビュー識別子（各章・復習リスト・公式シート・解法・頻出表） */
 export type ActiveView =

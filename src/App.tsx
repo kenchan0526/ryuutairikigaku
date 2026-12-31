@@ -29,6 +29,10 @@ import { ChapterNavFooter } from './components/layout/ChapterNavFooter';
 // 各章・横断ビューを遅延読み込み（新章を追加したらここへ lazy import を追加）
 const Chapter1 = lazy(() => import('./chapters/Chapter1'));
 const Chapter2 = lazy(() => import('./chapters/Chapter2'));
+const Chapter3 = lazy(() => import('./chapters/Chapter3'));
+const Chapter4 = lazy(() => import('./chapters/Chapter4'));
+const Chapter5 = lazy(() => import('./chapters/Chapter5'));
+const Chapter6 = lazy(() => import('./chapters/Chapter6'));
 const ReviewListView = lazy(
   () => import('./components/views/ReviewListView')
 );
@@ -491,6 +495,18 @@ const AppContent: React.FC = () => {
         break;
       case 'ch2':
         chapterNode = <Chapter2 />;
+        break;
+      case 'ch3':
+        chapterNode = <Chapter3 />;
+        break;
+      case 'ch4':
+        chapterNode = <Chapter4 />;
+        break;
+      case 'ch5':
+        chapterNode = <Chapter5 />;
+        break;
+      case 'ch6':
+        chapterNode = <Chapter6 />;
         break;
       default:
         chapterNode = <Chapter1 />;

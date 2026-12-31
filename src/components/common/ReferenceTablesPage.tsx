@@ -34,7 +34,7 @@ export interface ReferenceTablesPageProps {
   onBackToStudy: () => void;
 }
 
-const QUICK_SEARCH_CHIPS = ['準備中', '物性値', '損失係数', 'SI', 'MPa'];
+const QUICK_SEARCH_CHIPS = ['動粘性係数', '水銀', '管摩擦', '円柱', 'フルード数', 'km/h'];
 
 function escapeRegExp(str: string): string {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -343,7 +343,7 @@ const ReferenceTablesPageInner: React.FC<ReferenceTablesPageProps> = ({
           <span>問題集に戻る</span>
         </button>
         <span className="text-xs font-semibold text-slate-500">
-          流体力学 頻出数表（資料追加後に順次収録）
+          講義ノート・演習・定期試験 主要数表集
         </span>
       </div>
 
@@ -537,7 +537,7 @@ const ReferenceTablesPageInner: React.FC<ReferenceTablesPageProps> = ({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="キーワード・項目名を検索（例：準備中, 物性値, SI）"
+              placeholder="キーワード・定数・公式名を検索（例：動粘性係数, 水銀, 管摩擦, 円柱）"
               aria-label="頻出表クイック検索"
               className="w-full pl-9 pr-9 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none text-xs sm:text-sm text-slate-800 transition-all"
             />
